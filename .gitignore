@@ -1,0 +1,5 @@
+quiz.db
+*.db-journal
+.DS_Store
+Thumbs.db
+.vscode/
