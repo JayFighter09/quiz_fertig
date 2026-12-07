@@ -1,6 +1,7 @@
 # Mediamatik-Kurzquiz · Modul 307
 
-Interaktive Webseite mit Formular: 8 einfache Fragen rund um Mediamatik (Bild, Web, Video, Gestaltung, Social Media).
+Interaktive Webseite mit Formular: 10 einfache Fragen rund um Mediamatik, 8 zum Anklicken und 2 mit Schieberegler.
+Dazu ein Regler zur Selbsteinschätzung und einer fürs Feedback. Am Schluss gibt es eine Ergebnis-Seite, die man drucken kann.
 Die Antworten gehen per `fetch` an PHP, werden dort geprüft und ausgewertet und in SQLite gespeichert.
 
 ```
@@ -20,18 +21,18 @@ Beim allerersten Mal installiert `start.bat` PHP (dauert 1–2 Minuten). Danach 
 | Datei | Aufgabe |
 |-------|---------|
 | `start.bat` | installiert PHP falls nötig, erstellt die Datenbank, startet Server und Browser |
-| `index.html` | Formular (Vorname, Name, E-Mail, Lehrjahr) |
-| `style.css` | Design, Fehler-Markierung, Handy-Ansicht |
-| `script.js` | Fragen laden, Prüfung im Browser, Absenden, Meldungen, Auflösung |
+| `index.html` | Formular (Vorname, Name, E-Mail, Lehrjahr, Regler) und Ergebnis-Karte |
+| `style.css` | Design, Regler, Fehler-Markierung, Handy-Ansicht, Druckansicht |
+| `script.js` | Fragen laden, Regler, Prüfung im Browser, Absenden, Meldungen, Ergebnis und Drucken |
 | `fragen.php` | gibt die Fragen aus der Datenbank als JSON zurück (ohne Lösung) |
 | `anfrage.php` | prüft alles, rechnet die Punkte, speichert mit Prepared Statements |
 | `db.php` | Verbindung zur Datenbank (PDO) und `antworte()` |
-| `schema.sql` | Tabellen und Fragen |
+| `schema.sql` | Tabellen und Fragen (Spalte `typ`: `auswahl` oder `regler`) |
 | `datenbank-erstellen.php` | erzeugt `quiz.db` aus `schema.sql` |
 | `TESTS.md` | Testprotokoll |
 
 Ergebnisse ansehen: `quiz.db` mit «DB Browser for SQLite» oder der SQLite-Erweiterung in VS Code öffnen.
-Fragen ändern: `schema.sql` anpassen, `quiz.db` löschen, `start.bat` neu starten.
+Fragen ändern: `schema.sql` anpassen, oben `PRAGMA user_version` um 1 erhöhen, `start.bat` neu starten. Dann wird `quiz.db` neu erstellt (alte Ergebnisse sind dann weg).
 
 ---
 

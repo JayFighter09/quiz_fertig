@@ -164,9 +164,76 @@ fieldset[aria-invalid="true"] .option { border-color: var(--color-primary); }
 
 .footer { margin-top: 2rem; text-align: center; font-size: 0.85rem; color: var(--color-muted); }
 
+
+/* ---------- Schieberegler ---------- */
+.slider {
+    display: grid;
+    grid-template-columns: 1fr 3rem;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+}
+.slider input[type="range"] {
+    width: 100%;
+    height: 2rem;            /* gross genug für den Finger */
+    margin: 0;
+    accent-color: var(--color-muted);
+    cursor: pointer;
+}
+.slider output {
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-muted);
+}
+.slider__scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+/* Erst nach dem Bewegen gilt der Regler als eingestellt */
+.slider.is-set { border-color: var(--color-accent); background: #eef2fd; }
+.slider.is-set input[type="range"] { accent-color: var(--color-accent); }
+.slider.is-set output { color: var(--color-accent); }
+fieldset[aria-invalid="true"] .slider,
+.slider:has(input[aria-invalid="true"]) { border-color: var(--color-primary); }
+
+/* ---------- Ergebnis ---------- */
+.result h2 { margin: 0.25rem 0 0.25rem; font-size: 1.8rem; }
+.result h3 { margin: 1.75rem 0 0.75rem; font-size: 1.1rem; }
+.result__person { margin: 0 0 1rem; color: var(--color-muted); }
+.result__score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
+.result__big { font-size: clamp(2.5rem, 12vw, 3.5rem); font-weight: 800; line-height: 1; }
+.result__label { font-weight: 700; }
+.result__bar { height: 12px; margin: 0.75rem 0 0.5rem; }
+#ergebnis-balken { width: 0; height: 100%; background: var(--color-success); }
+.result__list { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.6rem; }
+.result__list li { padding-left: 0.25rem; }
+.result__list .is-correct span { color: var(--color-success); font-weight: 600; }
+.result__list .is-wrong span { color: var(--color-primary-dark); font-weight: 600; }
+.result__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.75rem; }
+.button--ghost { color: var(--color-text); background: transparent; border: 2px solid var(--color-text); }
+.button--ghost:hover { color: #fff; }
+
 /* ---------- Handy ---------- */
 @media (max-width: 480px) {
     .page { padding-top: 1.5rem; }
     .card { padding: 1.1rem; border-radius: 14px; }
     .row { grid-template-columns: 1fr; gap: 0; }
+    .result__actions { grid-template-columns: 1fr; }
+}
+
+/* ---------- Drucken: nur das Ergebnis, schwarz auf weiss ---------- */
+@media print {
+    @page { margin: 15mm; }
+    body { background: #fff; font-size: 11pt; }
+    .page { max-width: none; padding: 0; }
+    .intro, #quiz-form, .footer, .result__actions { display: none !important; }
+    .card { box-shadow: none; padding: 0; }
+    .message { border-width: 1px; }
+    .progress__bar, #ergebnis-balken { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .result__list li { break-inside: avoid; }
 }
