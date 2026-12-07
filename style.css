@@ -1,0 +1,172 @@
+/* ---------- Farben und Grundwerte ---------- */
+:root {
+    --color-bg: #f4f1ec;
+    --color-card: #ffffff;
+    --color-text: #1d1b19;
+    --color-muted: #6b625a;          /* 5,6 : 1 auf Weiss */
+    --color-border: #d9d2c9;
+    --color-primary: #c8402b;        /* Akzent / Fehler */
+    --color-primary-dark: #9c2f1e;
+    --color-accent: #1f4fd1;         /* Fokus und Auswahl */
+    --color-success: #2e7d4f;
+    --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-text);
+    background: var(--color-bg);
+}
+
+.page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 3rem;
+}
+
+/* ---------- Kopf ---------- */
+.eyebrow {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+h1 { margin: 0.25rem 0 0.5rem; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.1; }
+.lead { margin: 0 0 1.5rem; color: var(--color-muted); }
+
+/* ---------- Karte und Gruppen ---------- */
+.card {
+    background: var(--color-card);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.group, .question {
+    border: 0;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    min-width: 0;
+}
+
+legend {
+    padding: 0;
+    margin-bottom: 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.hint { margin: 0 0 1rem; font-size: 0.9rem; color: var(--color-muted); }
+.required { color: var(--color-primary); }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field { margin-bottom: 1rem; }
+label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+
+input[type="text"], input[type="email"], select {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    font: inherit;
+    font-size: 16px; /* kein Auto-Zoom auf dem iPhone */
+    color: inherit;
+    background: #fff;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+/* ---------- Fragen ---------- */
+.question__meta {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+}
+
+.options { display: grid; gap: 0.5rem; }
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0.8rem 1rem;
+    font-weight: 500;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+.option:hover { border-color: var(--color-muted); }
+.option input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--color-accent); flex-shrink: 0; }
+.option:has(input:checked) { border-color: var(--color-accent); background: #eef2fd; }
+
+/* Auflösung nach dem Absenden */
+.option.is-correct, .option.is-correct:has(input:checked) { border-color: var(--color-success); background: #e8f5ec; }
+.option.is-wrong, .option.is-wrong:has(input:checked) { border-color: var(--color-primary); background: #fbeae7; }
+.option.is-correct::after, .option.is-wrong::after { white-space: nowrap; }
+.option.is-correct::after { content: "✓ richtig"; margin-left: auto; font-size: 0.85rem; color: var(--color-success); font-weight: 700; }
+.option.is-wrong::after   { content: "✕"; margin-left: auto; color: var(--color-primary); font-weight: 700; }
+
+/* ---------- Fortschritt ---------- */
+.progress { margin: 0 0 1.5rem; font-size: 0.9rem; color: var(--color-muted); }
+.progress__bar { height: 6px; margin-top: 0.35rem; background: var(--color-border); border-radius: 99px; overflow: hidden; }
+#fortschritt-balken { width: 0; height: 100%; background: var(--color-accent); transition: width 0.25s; }
+
+/* ---------- Fehler markieren ---------- */
+[aria-invalid="true"] input, input[aria-invalid="true"], select[aria-invalid="true"] {
+    border-color: var(--color-primary);
+}
+fieldset[aria-invalid="true"] legend { color: var(--color-primary-dark); }
+fieldset[aria-invalid="true"] .option { border-color: var(--color-primary); }
+
+/* ---------- Meldung ---------- */
+.message {
+    margin: 0 0 1.25rem;
+    padding: 0.9rem 1rem;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius);
+    background: #fbeae7;
+    color: var(--color-primary-dark);
+    font-weight: 600;
+}
+.message ul { margin: 0.35rem 0 0; padding-left: 1.2rem; font-weight: 400; }
+.message--success { border-color: var(--color-success); background: #e8f5ec; color: #1f5a37; }
+
+/* ---------- Button ---------- */
+.button {
+    width: 100%;
+    padding: 0.95rem 1.2rem;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: var(--color-text);
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+.button:hover { background: #000; }
+.button:disabled { opacity: 0.6; cursor: wait; }
+
+/* Sichtbarer Fokus für Tastatur-Bedienung */
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.option:has(input:focus-visible) { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.option input:focus-visible { outline: none; }
+
+.footer { margin-top: 2rem; text-align: center; font-size: 0.85rem; color: var(--color-muted); }
+
+/* ---------- Handy ---------- */
+@media (max-width: 480px) {
+    .page { padding-top: 1.5rem; }
+    .card { padding: 1.1rem; border-radius: 14px; }
+    .row { grid-template-columns: 1fr; gap: 0; }
+}

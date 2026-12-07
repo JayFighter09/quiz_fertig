@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mediamatik-Kurzquiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        <header class="intro">
+            <p class="eyebrow">Modul 307 · SBW Mediamatik</p>
+            <h1>Mediamatik-Kurzquiz</h1>
+            <p class="lead">8 einfache Fragen rund um Mediamatik. Wie viele schaffst du?</p>
+        </header>
+
+        <form id="quiz-form" class="card" novalidate>
+            <p class="hint">Felder mit <span class="required">*</span> sind Pflicht.</p>
+
+            <fieldset class="group">
+                <legend>Über dich</legend>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="vorname">Vorname</label>
+                        <input id="vorname" name="vorname" type="text" maxlength="100" autocomplete="given-name">
+                    </div>
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input id="name" name="name" type="text" maxlength="100" autocomplete="family-name">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="mail">E-Mail <span class="required" aria-hidden="true">*</span></label>
+                    <input id="mail" name="mail" type="email" required autocomplete="email" inputmode="email">
+                </div>
+
+                <div class="field">
+                    <label for="lehrjahr">Lehrjahr <span class="required" aria-hidden="true">*</span></label>
+                    <select id="lehrjahr" name="lehrjahr" required>
+                        <option value="">Lehrjahr wählen …</option>
+                        <option value="1">1. Lehrjahr</option>
+                        <option value="2">2. Lehrjahr</option>
+                        <option value="3">3. Lehrjahr</option>
+                        <option value="4">4. Lehrjahr</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <div class="progress" aria-live="polite">
+                <span id="fortschritt-text">0 von 8 beantwortet</span>
+                <div class="progress__bar"><div id="fortschritt-balken"></div></div>
+            </div>
+
+            <!-- Die Fragen werden von script.js aus der Datenbank geladen -->
+            <div id="fragen">
+                <p class="hint">Fragen werden geladen …</p>
+            </div>
+
+            <div id="message" class="message" role="alert" hidden></div>
+
+            <button type="submit" class="button" id="absenden">Quiz auswerten</button>
+        </form>
+
+        <footer class="footer">Mediamatik-Kurzquiz · Jesse Zurlinden · M307</footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
