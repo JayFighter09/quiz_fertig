@@ -1,14 +1,19 @@
 <?php
-// Liefert alle Fragen mit Antworten als JSON (ohne die richtige Lösung).
+// Liefert alle Fragen als JSON (ohne die richtige Lösung).
+// Auswahl-Fragen mit ihren Antworten, Regler-Fragen mit Minimum und Maximum.
 require __DIR__ . '/db.php';
 
 try {
     $pdo = verbindeDatenbank();
-    $fragen = $pdo->query('SELECT frageID, text, thema FROM fragen ORDER BY frageID')->fetchAll();
+    $fragen = $pdo->query('SELECT frageID, text, thema, typ, regler_min, regler_max
+                           FROM fragen ORDER BY frageID')->fetchAll();
     $stmt = $pdo->prepare('SELECT antwortID, text FROM antworten WHERE frageID = :id ORDER BY antwortID');
     foreach ($fragen as &$frage) {
-        $stmt->execute([':id' => $frage['frageID']]);
-        $frage['antworten'] = $stmt->fetchAll();
+        if ($frage['typ'] === 'auswahl') {
+            $stmt->execute([':id' => $frage['frageID']]);
+            $frage['antworten'] = $stmt->fetchAll();
+            unset($frage['regler_min'], $frage['regler_max']);
+        }
     }
     unset($frage);
     antworte(200, ['ok' => true, 'fragen' => $fragen]);

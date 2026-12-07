@@ -18,8 +18,8 @@ rem ---- 2. SQLite fuer PHP einschalten (auch ohne php.ini) ----
 for /f "delims=" %%d in ('php -n -r "echo dirname(realpath(PHP_BINARY));"') do set "PHPDIR=%%d"
 set PHPOPT=-d extension_dir="%PHPDIR%\ext" -d extension=pdo_sqlite -d extension=mbstring -d display_startup_errors=0
 
-rem ---- 3. Datenbank beim ersten Start erstellen ----
-if not exist quiz.db php %PHPOPT% datenbank-erstellen.php
+rem ---- 3. Datenbank erstellen (nur beim ersten Start oder wenn schema.sql neu ist) ----
+php %PHPOPT% datenbank-erstellen.php --wenn-noetig
 
 rem ---- 4. Browser oeffnen und Server starten ----
 echo.

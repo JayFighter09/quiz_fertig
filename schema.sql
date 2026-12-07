@@ -2,16 +2,23 @@
 -- Erzeugen mit:  sqlite3 quiz.db < schema.sql
 
 PRAGMA foreign_keys = ON;
+-- Version des Schemas: bei jeder Änderung um 1 erhöhen, dann erstellt start.bat die Datenbank neu
+PRAGMA user_version = 2;
 
 DROP TABLE IF EXISTS gegebene_antworten;
 DROP TABLE IF EXISTS ergebnisse;
 DROP TABLE IF EXISTS antworten;
 DROP TABLE IF EXISTS fragen;
 
+-- typ: 'auswahl' = eine Antwort anklicken, 'regler' = Zahl mit dem Schieberegler einstellen
 CREATE TABLE fragen (
-    frageID   INTEGER PRIMARY KEY,
-    text      TEXT NOT NULL,
-    thema     TEXT NOT NULL
+    frageID        INTEGER PRIMARY KEY,
+    text           TEXT NOT NULL,
+    thema          TEXT NOT NULL,
+    typ            TEXT NOT NULL DEFAULT 'auswahl' CHECK (typ IN ('auswahl', 'regler')),
+    regler_min     INTEGER,
+    regler_max     INTEGER,
+    regler_loesung INTEGER
 );
 
 CREATE TABLE antworten (
@@ -27,14 +34,20 @@ CREATE TABLE ergebnisse (
     vorname     TEXT,
     mail        TEXT NOT NULL,
     lehrjahr    INTEGER NOT NULL CHECK (lehrjahr BETWEEN 1 AND 4),
+    selbsteinschaetzung INTEGER NOT NULL CHECK (selbsteinschaetzung BETWEEN 1 AND 10),
+    gefallen    INTEGER CHECK (gefallen BETWEEN 1 AND 5),   -- freiwillig, darum NULL erlaubt
     punkte      INTEGER NOT NULL,
+    max_punkte  INTEGER NOT NULL,
     erstellt_am TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
 );
 
 CREATE TABLE gegebene_antworten (
     ergebnisID INTEGER NOT NULL REFERENCES ergebnisse(ergebnisID),
     frageID    INTEGER NOT NULL REFERENCES fragen(frageID),
-    antwortID  INTEGER NOT NULL REFERENCES antworten(antwortID),
+    antwortID  INTEGER REFERENCES antworten(antwortID),   -- bei Auswahl-Fragen
+    wert       INTEGER,                                  -- bei Regler-Fragen
+    punkte     INTEGER NOT NULL CHECK (punkte IN (0, 1)),
+    CHECK (antwortID IS NOT NULL OR wert IS NOT NULL),
     PRIMARY KEY (ergebnisID, frageID)
 );
 
@@ -47,6 +60,10 @@ INSERT INTO fragen (frageID, text, thema) VALUES
  (6, 'Welche Farbe entsteht, wenn man Blau und Gelb mischt?', 'Gestaltung'),
  (7, 'Welches Format ist hochkant?', 'Social Media'),
  (8, 'Was ist ein Logo?', 'Marketing');
+
+INSERT INTO fragen (frageID, text, thema, typ, regler_min, regler_max, regler_loesung) VALUES
+ (9,  'Aus wie vielen Grundfarben besteht RGB?', 'Bild', 'regler', 1, 10, 3),
+ (10, 'Wie viele Farben hat ein Regenbogen?', 'Gestaltung', 'regler', 1, 12, 7);
 
 INSERT INTO antworten (antwortID, frageID, text, korrekt) VALUES
  (1, 1, 'Excel', 0), (2, 1, 'Photoshop', 1), (3, 1, 'Outlook', 0), (4, 1, 'Teams', 0),
